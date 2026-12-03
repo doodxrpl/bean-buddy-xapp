@@ -1,0 +1,7 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  },
+  "exclude": ["node_modules", "perf", "research", "xapp-deploy", "xapp-site", "xapp-site-preview", "xapp-src", "web-preview*", "dist", "tools", "screens"]
+}

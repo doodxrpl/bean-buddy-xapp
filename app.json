@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "Bean Buddy",
+    "slug": "bean-buddy-unofficial",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.cultivate589.beanbuddy"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FDBD02",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.cultivate589.beanbuddy",
+      "versionCode": 5,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-image",
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#7B3F1D",
+          "defaultChannel": "beanville",
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": [
+              "arm64-v8a"
+            ]
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b2f03ff5-98d6-4b95-a094-dfed2551b94c"
+      }
+    },
+    "owner": "cultivate589",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/b2f03ff5-98d6-4b95-a094-dfed2551b94c"
+    },
+    "scheme": "beanbuddy"
+  }
+}

@@ -1,0 +1,13 @@
+All rights reserved.
+
+Copyright (c) 2026 Cultivate
+
+This source is shown for Xaman xApp review and for transparency.
+
+You may view this source. You may not copy, modify, distribute, or use it
+for any other purpose without written permission from the copyright holder.
+
+Exception: third-party material keeps its own licence:
+  - the vendored Xaman JS SDK in xapp-src/vendor/ (MIT; see
+    xapp-src/vendor/xumm-LICENSE.txt)
+  - npm packages listed in package.json, under their own licences
