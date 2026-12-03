@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# Expo / Metro
+.expo/
+dist/
+web-build/
+xapp-site/
+xapp-site-preview/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+
+# native
+/ios
+/android
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# logs and env
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+*.pem
+
+# private notes (never public)
+MINT-IN-APP.md
