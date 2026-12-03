@@ -31,16 +31,22 @@ Requirements for the host (from https://docs.xaman.dev/environments/xapps-dapps/
 * Valid HTTPS certificate on the standard port 443 (no http, no custom port; some Android phones fail otherwise).
 * `index.html` must be served for `/bean-buddy/xapp/` **with the trailing slash** (the usual directory index does this). Use the trailing-slash URL
   everywhere (Console, QR codes, links). Without it, the relative paths would resolve one folder up.
-* Allow CORS (`Access-Control-Allow-Origin: *`) on these static files and do not send `X-Frame-Options: DENY` / a restrictive `frame-ancestors`
-  for this folder (Xaman's desktop xAppBuilder loads xApps in an iframe). Apache example for `/bean-buddy/xapp/.htaccess`:
+* Allow CORS (`Access-Control-Allow-Origin: *`) on these static files.
+* **Do not send `X-Frame-Options: DENY` or a restrictive `frame-ancestors` for this folder.** Xaman shows an xApp in its own webview (and
+  xAppBuilder uses an iframe). On this site, the site-wide Content-Security-Policy included a `frame-ancestors` rule that only allowed the
+  site's own origins. That caused Xaman to show "Webpage not available (`net::ERR_BLOCKED_BY_RESPONSE`)" until it was fixed.
+* **The live fix** is a `.htaccess` in `bean-buddy/xapp/` that **sets** (replaces, for this folder only) `Content-Security-Policy` to exactly
+  `base-uri 'self'; upgrade-insecure-requests` — no `frame-ancestors`. Apache needs `mod_headers`. Example:
 
       <IfModule mod_headers.c>
         Header set Access-Control-Allow-Origin "*"
+        Header set Content-Security-Policy "base-uri 'self'; upgrade-insecure-requests"
       </IfModule>
 
-* If your site sends a Content-Security-Policy, this folder needs: `script-src 'self'` (no inline scripts are used),
+  `Header set` replaces a site-wide CSP for this folder; do not add `frame-ancestors` back on this policy.
+* If you use a tighter CSP than the one above, this folder still needs: `script-src 'self'` (no inline scripts are used),
   `connect-src https://us-central1-dood-rewards-16760.cloudfunctions.net https://xrplcluster.com https://s1.ripple.com:51234 https://s2.ripple.com:51234 https://xumm.app https://oauth2.xumm.app`,
-  `img-src https: data:`. Your current policy already allows these (`connect-src https:`).
+  `img-src https: data:`. A policy of only `base-uri 'self'; upgrade-insecure-requests` does not add those restrictions, and is what is live.
 * **The live feeds only answer CORS requests from `https://xrplhome.io`.** That is why the app must be hosted on xrplhome.io (as above). On any other
   domain the data feeds are blocked by your labApi CORS rule.
 
@@ -48,6 +54,8 @@ Check after uploading:
 
     curl -sI https://xrplhome.io/bean-buddy/xapp/ | head -3          # 200, text/html
     curl -sI https://xrplhome.io/bean-buddy/xapp/vendor/xumm.min.js   # 200, javascript
+    curl -sI https://xrplhome.io/bean-buddy/xapp/ | grep -i content-security-policy
+    # should be: Content-Security-Policy: base-uri 'self'; upgrade-insecure-requests
 
 Then open `https://xrplhome.io/bean-buddy/xapp/` in a normal phone browser: it should show Bean Buddy with live data (this is the "browser" mode,
 see section 5).
